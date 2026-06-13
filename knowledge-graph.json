@@ -1,0 +1,2481 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "sz_pic_flutter",
+    "languages": [
+      "dart"
+    ],
+    "frameworks": [
+      "Flutter",
+      "Provider"
+    ],
+    "description": "SZ Pic - AI-Powered Collage and Slideshow Creator. Cross-platform Flutter app with GPU-accelerated photo filters, 4 collage layout algorithms, timeline-based slideshow editor with music, and AI integration for layout/color recommendations.",
+    "analyzedAt": "2026-06-12T18:35:00-07:00",
+    "gitCommitHash": "7255489d765f8a0764764d8e0ed9ee4347ab723b"
+  },
+  "nodes": [
+    {
+      "id": "document:.kilocode/rules/memory-bank/architecture.md",
+      "type": "document",
+      "name": "architecture.md",
+      "filePath": ".kilocode/rules/memory-bank/architecture.md",
+      "lineRange": [
+        1,
+        423
+      ],
+      "summary": "Comprehensive architecture document for SZ Pic following Clean Architecture principles with feature-based organization. Documents three main layers (Presentation/Domain/Data), core models (ImageItem, CollageModels, SlideshowModels, MusicTrack, PhotoFilter, AI Models), core services (AI Providers, Collage Engine, Slideshow Engine, Music Service, Image Picker), state management via Provider pattern, all screen architectures, and key technical patterns like normalized coordinates, immutable models with copyWith, Equatable for value equality, and dependency injection.",
+      "tags": [
+        "architecture",
+        "clean-architecture",
+        "models",
+        "services",
+        "state-management",
+        "provider",
+        "reference"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:GETTING_STARTED.md",
+      "type": "document",
+      "name": "GETTING_STARTED.md",
+      "filePath": "GETTING_STARTED.md",
+      "lineRange": [
+        1,
+        256
+      ],
+      "summary": "Setup guide for SZ Pic on Mac M4 with Android Studio. Covers Flutter/Ollama installation, project setup, Android emulator configuration (ARM64), running the app via Android Studio or CLI, testing features (collage creation, freestyle editor, AI), troubleshooting common issues, project structure overview, OpenRouter cloud AI configuration, development tips (hot reload, debug/release modes), and performance benchmarks on Mac M4.",
+      "tags": [
+        "onboarding",
+        "setup",
+        "mac-m4",
+        "android-studio",
+        "flutter",
+        "ollama",
+        "getting-started"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:PROJECT_UPDATE.md",
+      "type": "document",
+      "name": "PROJECT_UPDATE.md",
+      "filePath": "PROJECT_UPDATE.md",
+      "lineRange": [
+        1,
+        1
+      ],
+      "summary": "Project update document containing detailed status of implemented features including layout algorithms (Grid, Masonry, Template, Freestyle), image selection capabilities, AI suggestions with dual provider support, collage editor features (standard and freestyle), and interactive editor gesture controls.",
+      "tags": [
+        "project-status",
+        "features",
+        "update",
+        "changelog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:IMPLEMENTATION_STATUS.md",
+      "type": "document",
+      "name": "IMPLEMENTATION_STATUS.md",
+      "filePath": "IMPLEMENTATION_STATUS.md",
+      "lineRange": [
+        1,
+        267
+      ],
+      "summary": "Comprehensive implementation status tracker for SZ Pic v1.0.0-alpha. Documents completed features (core infrastructure, data models, services, UI screens, export), in-progress items (collage features, export/share), planned features (slideshow creator, project management, settings, advanced AI, advanced collage features, multi-platform), dependencies used, testing status (manual and automated), known issues, technical debt, and a phased roadmap for next steps.",
+      "tags": [
+        "implementation-status",
+        "roadmap",
+        "features",
+        "tracking",
+        "dependencies",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:NOTICE",
+      "type": "document",
+      "name": "NOTICE",
+      "filePath": "NOTICE",
+      "lineRange": [
+        1,
+        93
+      ],
+      "summary": "Third-party license attribution file for SZ Picture Create. Lists all Flutter SDK dependencies with versions, licenses, and source URLs. Documents critical GPL v3 dependency (FFmpeg Kit), bundled music assets by Kevin MacLeod under CC BY 3.0 (5 tracks: Carefree, Dream Culture, Atlantean Twilight, Rains Will Fall, Porch Swing Days), license compatibility notes, and references to full license texts.",
+      "tags": [
+        "legal",
+        "licenses",
+        "attribution",
+        "gpl-v3",
+        "cc-by-3.0",
+        "ffmpeg",
+        "music-assets"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:pubspec.yaml",
+      "type": "config",
+      "name": "pubspec.yaml",
+      "filePath": "pubspec.yaml",
+      "lineRange": [
+        1,
+        130
+      ],
+      "summary": "Flutter project manifest for sz_pic_flutter v1.0.0+1, GPL-3.0 licensed, targeting Dart SDK ^3.10.4. Declares dependencies for state management (provider), image handling (image_picker, image, photo_view), HTTP/AI (http, dio), storage (shared_preferences, path_provider, sqflite), file handling (path, permission_handler, file_picker), UI/UX (flutter_staggered_grid_view, cached_network_image, shimmer), audio (just_audio, audio_session), video/export (video_player, ffmpeg_kit_flutter_new), and utilities (uuid, intl, equatable). Assets include music tracks.",
+      "tags": [
+        "config",
+        "dependencies",
+        "flutter",
+        "pubspec",
+        "project-manifest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:analysis_options.yaml",
+      "type": "config",
+      "name": "analysis_options.yaml",
+      "filePath": "analysis_options.yaml",
+      "lineRange": [
+        1,
+        28
+      ],
+      "summary": "Dart static analysis configuration using flutter_lints package with recommended lint rules. Includes the standard flutter.yaml lint set with default rules (avoid_print and prefer_single_quotes commented out).",
+      "tags": [
+        "config",
+        "linting",
+        "analysis",
+        "code-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "lineRange": [
+        1,
+        108
+      ],
+      "summary": "Project README for SZ Picture Create - AI-Powered Collage & Slideshow Creator. Documents features across Photo Editor (GPU-accelerated filters, 8 presets, Instagram-style selector), Collage Creator (4 layout algorithms, freestyle editor, export options), Slideshow Creator (timeline editor, transitions, background music, video export), and AI Integration (dual provider support for Ollama/OpenRouter). Includes roadmap, GPL v3 license info, and acknowledgment of Kilo Code AI assistance.",
+      "tags": [
+        "readme",
+        "project-overview",
+        "features",
+        "documentation",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:devtools_options.yaml",
+      "type": "config",
+      "name": "devtools_options.yaml",
+      "filePath": "devtools_options.yaml",
+      "lineRange": [
+        1,
+        3
+      ],
+      "summary": "Dart & Flutter DevTools configuration file storing settings for DevTools extensions. Currently empty with no extensions configured.",
+      "tags": [
+        "config",
+        "devtools",
+        "debugging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:planning/ARCHITECTURE.md",
+      "type": "document",
+      "name": "ARCHITECTURE.md",
+      "filePath": "planning/ARCHITECTURE.md",
+      "lineRange": [
+        1,
+        771
+      ],
+      "summary": "Comprehensive target architecture document for SZ Pic using Clean Architecture with feature-based organization. Defines the planned directory structure with features/ (home, collage, slideshow, ai_recommendations, settings) each having data/domain/presentation layers. Details core components: Collage Engine (Grid, Masonry, Template, Freestyle, Smart layouts with Mermaid diagrams), Slideshow Engine (timeline & transitions), AI Recommendation Service (Ollama + OpenRouter providers with prompt strategy), state management (Provider with AppState, CollageProvider, SlideshowProvider), data models, API integration code, UI/UX navigation flow, export functionality, performance optimization strategies, testing strategy, security/privacy considerations, and a 4-phase development timeline.",
+      "tags": [
+        "architecture",
+        "clean-architecture",
+        "planning",
+        "collage-engine",
+        "slideshow-engine",
+        "ai-integration",
+        "state-management",
+        "feature-based"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:planning/IMPLEMENTATION_GUIDE.md",
+      "type": "document",
+      "name": "IMPLEMENTATION_GUIDE.md",
+      "filePath": "planning/IMPLEMENTATION_GUIDE.md",
+      "lineRange": [
+        1,
+        878
+      ],
+      "summary": "Step-by-step implementation guide for SZ Pic covering Kotlin-to-Flutter migration, project setup, and 4 phased implementation plans. Phase 1 (Week 1-2): Foundation with project structure, core constants, base data models, main app entry, and home screen scaffold. Phase 2 (Week 3-4): Image selection & basic collage with ImagePickerService and grid layout. Phase 3 (Week 5-6): AI integration with OllamaDatasource, OpenRouterDatasource, and AI prompt builder for layout suggestions. Phase 4 (Week 7-8): Testing & polish with unit tests and debugging guides. Includes complete code examples for each phase.",
+      "tags": [
+        "implementation-guide",
+        "migration",
+        "flutter",
+        "phased-plan",
+        "code-examples",
+        "ai-integration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:planning/MAC_M4_SETUP_GUIDE.md",
+      "type": "document",
+      "name": "MAC_M4_SETUP_GUIDE.md",
+      "filePath": "planning/MAC_M4_SETUP_GUIDE.md",
+      "lineRange": [
+        1,
+        594
+      ],
+      "summary": "Mac M4 (Apple Silicon) specific setup guide for developing SZ Pic with Android Studio. Covers Homebrew/Flutter/Android Studio installation, ARM64 emulator configuration (Pixel 8 with API 34), M4-optimized Gradle settings (4096M heap, parallel builds), physical device setup with wireless debugging, Ollama installation for local AI, building (debug/release/split APK), performance optimization (Gradle daemon, build cache, DevTools profiling), Mac M4 troubleshooting (Gradle daemon, CocoaPods, Xcode, slow builds, emulator issues), recommended Android Studio plugins, and Git setup.",
+      "tags": [
+        "setup",
+        "mac-m4",
+        "apple-silicon",
+        "android-studio",
+        "emulator",
+        "arm64",
+        "performance",
+        "optimization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:plans/auto-save-system.md",
+      "type": "document",
+      "name": "auto-save-system.md",
+      "filePath": "plans/auto-save-system.md",
+      "lineRange": [
+        1,
+        542
+      ],
+      "summary": "Architecture plan for an automatic draft saving system with 'Recent Projects' on the home screen. Defines new data models (Project unified model, PhotoEditData, ProjectType enum), SQLite database schema (projects table with indexes), three core services (ProjectRepository for SQLite CRUD, AutoSaveService with 30-second debounced timer, ThumbnailGenerator using RepaintBoundary), UI components (RecentProjectsWidget horizontal scroll, ProjectCard widget), integration points for HomeScreen and all editor screens, and an 8-phase implementation sequence. No new dependencies required - uses existing sqflite, path_provider, uuid packages.",
+      "tags": [
+        "plan",
+        "auto-save",
+        "drafts",
+        "sqlite",
+        "project-management",
+        "thumbnails",
+        "cross-platform"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:plans/film-grain-feature.md",
+      "type": "document",
+      "name": "film-grain-feature.md",
+      "filePath": "plans/film-grain-feature.md",
+      "lineRange": [
+        1,
+        415
+      ],
+      "summary": "Implementation plan for a standalone film grain feature for the photo editor. Defines 5 grain presets (Vintage, B&W, Color, Fine, Coarse), custom controls (intensity, size, blend mode, color tint), new models (FilmGrainSettings, FilmGrainPreset enum), a FilmGrainService using the `image` package for pixel-based noise generation with Gaussian blur, new widgets (GrainPresetSelector, GrainControls, FilmGrainOverlay CustomPainter), PhotoEditorScreen as the main editor, and HomeScreen integration. Includes grain generation algorithms (pixel-based noise and Perlin noise approaches), performance optimizations (debounce, compute isolate, preview resolution), and export flow.",
+      "tags": [
+        "plan",
+        "film-grain",
+        "photo-editor",
+        "image-processing",
+        "presets",
+        "custom-painter"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:plans/juxtapose-integration-plan.md",
+      "type": "document",
+      "name": "juxtapose-integration-plan.md",
+      "filePath": "plans/juxtapose-integration-plan.md",
+      "lineRange": [
+        1,
+        758
+      ],
+      "summary": "Integration plan for a before/after image comparison feature using a hybrid approach: native Flutter implementation (ImageComparisonSlider with ClipRect/CustomClipper) for Android/iOS/Desktop, and Juxtapose.js via WebView for web platform. Includes Juxtapose.js MPL-2.0 license analysis, data model (ImageComparison with ComparisonMode enum: slider/swipe/sideBySide), native widget with 60fps gesture handling, web widget with full HTML/CSS/JS implementation, ImageComparisonService, and PhotoEditorScreen integration. Defines a 4-phase implementation timeline and future export options (split image, video, GIF).",
+      "tags": [
+        "plan",
+        "image-comparison",
+        "before-after",
+        "juxtapose",
+        "webview",
+        "cross-platform",
+        "mpl-2.0"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:plans/photo-editor-redesign.md",
+      "type": "document",
+      "name": "photo-editor-redesign.md",
+      "filePath": "plans/photo-editor-redesign.md",
+      "lineRange": [
+        1,
+        954
+      ],
+      "summary": "Architecture plan to replace the CPU-intensive film grain editor with a GPU-accelerated filter system. Documents current problems (GPU memory exhaustion, CPU-intensive pixel processing, complex custom controls, no real-time feedback), proposes a new design philosophy ('real-time preview first, simpler presets, zero custom controls'). Defines new PhotoFilter model with 8 GPU-accelerated presets (Original, Vintage, B&W, Cool, Warm, Vibrant, Muted, Dramatic) using ColorFilter matrices, FilteredImagePreview widget using Flutter's ColorFiltered/ImageFiltered, FilterThumbnail widget for Instagram-style selector, and a complete rewrite of PhotoEditorScreen. Includes ColorFilter matrix reference, performance comparison (60fps preview, 50% faster exports, 57% less code), 3-phase migration plan, and complete code examples for all new files.",
+      "tags": [
+        "plan",
+        "photo-editor",
+        "redesign",
+        "gpu-acceleration",
+        "filters",
+        "colorfilter",
+        "performance",
+        "color-matrix"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:lib/core/services/image_picker_service.dart",
+      "type": "file",
+      "name": "image_picker_service.dart",
+      "filePath": "lib/core/services/image_picker_service.dart",
+      "language": "dart",
+      "module": "core/services",
+      "description": "Service for picking images from gallery or camera, creating ImageItem objects",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 113,
+        "nonEmptyLines": 96,
+        "importCount": 1,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/core/services/music_library.dart",
+      "type": "file",
+      "name": "music_library.dart",
+      "filePath": "lib/core/services/music_library.dart",
+      "language": "dart",
+      "module": "core/services",
+      "description": "Built-in music library with predefined royalty-free tracks",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 55,
+        "nonEmptyLines": 53,
+        "importCount": 1,
+        "externalDependencyCount": 0
+      }
+    },
+    {
+      "id": "file:lib/core/services/music_service.dart",
+      "type": "file",
+      "name": "music_service.dart",
+      "filePath": "lib/core/services/music_service.dart",
+      "language": "dart",
+      "module": "core/services",
+      "description": "Audio playback service for slideshow music using just_audio",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 159,
+        "nonEmptyLines": 142,
+        "importCount": 1,
+        "externalDependencyCount": 7
+      }
+    },
+    {
+      "id": "file:lib/core/services/ollama_provider.dart",
+      "type": "file",
+      "name": "ollama_provider.dart",
+      "filePath": "lib/core/services/ollama_provider.dart",
+      "language": "dart",
+      "module": "core/services",
+      "description": "Ollama-based AI provider for layout and color scheme suggestions",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 226,
+        "nonEmptyLines": 200,
+        "importCount": 1,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/core/services/openrouter_provider.dart",
+      "type": "file",
+      "name": "openrouter_provider.dart",
+      "filePath": "lib/core/services/openrouter_provider.dart",
+      "language": "dart",
+      "module": "core/services",
+      "description": "OpenRouter-based AI provider for layout and color scheme suggestions",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 238,
+        "nonEmptyLines": 212,
+        "importCount": 1,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/core/services/slideshow_engine.dart",
+      "type": "file",
+      "name": "slideshow_engine.dart",
+      "filePath": "lib/core/services/slideshow_engine.dart",
+      "language": "dart",
+      "module": "core/services",
+      "description": "Slideshow creation and management engine with transitions and music",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 201,
+        "nonEmptyLines": 175,
+        "importCount": 2,
+        "externalDependencyCount": 1
+      }
+    },
+    {
+      "id": "file:lib/core/utils/export_helper_stub.dart",
+      "type": "file",
+      "name": "export_helper_stub.dart",
+      "filePath": "lib/core/utils/export_helper_stub.dart",
+      "language": "dart",
+      "module": "core/utils",
+      "description": "Stub export helper for non-web platforms",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 20,
+        "nonEmptyLines": 18,
+        "importCount": 0,
+        "externalDependencyCount": 1
+      }
+    },
+    {
+      "id": "file:lib/core/utils/export_helper_web.dart",
+      "type": "file",
+      "name": "export_helper_web.dart",
+      "filePath": "lib/core/utils/export_helper_web.dart",
+      "language": "dart",
+      "module": "core/utils",
+      "description": "Web-specific export helper with download functionality",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 32,
+        "nonEmptyLines": 30,
+        "importCount": 0,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/core/utils/export_helper.dart",
+      "type": "file",
+      "name": "export_helper.dart",
+      "filePath": "lib/core/utils/export_helper.dart",
+      "language": "dart",
+      "module": "core/utils",
+      "description": "Export helper that delegates to platform-specific implementations",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 16,
+        "nonEmptyLines": 15,
+        "importCount": 0,
+        "externalDependencyCount": 0
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/color_picker_dialog.dart",
+      "type": "file",
+      "name": "color_picker_dialog.dart",
+      "filePath": "lib/core/widgets/color_picker_dialog.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Color picker dialog widget with preset and custom color selection",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 293,
+        "nonEmptyLines": 276,
+        "importCount": 0,
+        "externalDependencyCount": 1
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/filter_thumbnail.dart",
+      "type": "file",
+      "name": "filter_thumbnail.dart",
+      "filePath": "lib/core/widgets/filter_thumbnail.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Filter thumbnail widget showing preview of photo filters",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 95,
+        "nonEmptyLines": 90,
+        "importCount": 2,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/filtered_image_preview.dart",
+      "type": "file",
+      "name": "filtered_image_preview.dart",
+      "filePath": "lib/core/widgets/filtered_image_preview.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Filtered image preview widget with GPU shader support",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 68,
+        "nonEmptyLines": 61,
+        "importCount": 1,
+        "externalDependencyCount": 1
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/image_comparison_slider.dart",
+      "type": "file",
+      "name": "image_comparison_slider.dart",
+      "filePath": "lib/core/widgets/image_comparison_slider.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Interactive before/after image comparison slider widget",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 266,
+        "nonEmptyLines": 246,
+        "importCount": 1,
+        "externalDependencyCount": 2
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/image_item_widget.dart",
+      "type": "file",
+      "name": "image_item_widget.dart",
+      "filePath": "lib/core/widgets/image_item_widget.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Image item display widget with thumbnail and selection",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 59,
+        "nonEmptyLines": 54,
+        "importCount": 1,
+        "externalDependencyCount": 3
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "file",
+      "name": "loading_dialog.dart",
+      "filePath": "lib/core/widgets/loading_dialog.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Loading dialog widget with progress indicator",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 91,
+        "nonEmptyLines": 86,
+        "importCount": 0,
+        "externalDependencyCount": 1
+      }
+    },
+    {
+      "id": "file:lib/core/widgets/web_image_comparison.dart",
+      "type": "file",
+      "name": "web_image_comparison.dart",
+      "filePath": "lib/core/widgets/web_image_comparison.dart",
+      "language": "dart",
+      "module": "core/widgets",
+      "description": "Web-compatible image comparison widget",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 247,
+        "nonEmptyLines": 222,
+        "importCount": 0,
+        "externalDependencyCount": 2
+      }
+    },
+    {
+      "id": "file:lib/main.dart",
+      "type": "file",
+      "name": "main.dart",
+      "filePath": "lib/main.dart",
+      "language": "dart",
+      "module": "app",
+      "description": "Application entry point with Provider setup and theme configuration",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 101,
+        "nonEmptyLines": 97,
+        "importCount": 0,
+        "externalDependencyCount": 9
+      }
+    },
+    {
+      "id": "file:lib/screens/collage/collage_creator_screen.dart",
+      "type": "file",
+      "name": "collage_creator_screen.dart",
+      "filePath": "lib/screens/collage/collage_creator_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Collage type selection and image picker screen with AI layout suggestions",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 429,
+        "nonEmptyLines": 395,
+        "importCount": 5,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/screens/collage/collage_editor_screen.dart",
+      "type": "file",
+      "name": "collage_editor_screen.dart",
+      "filePath": "lib/screens/collage/collage_editor_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Collage editor screen with grid layout and cell management",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 612,
+        "nonEmptyLines": 569,
+        "importCount": 5,
+        "externalDependencyCount": 9
+      }
+    },
+    {
+      "id": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "type": "file",
+      "name": "freestyle_editor_screen.dart",
+      "filePath": "lib/screens/collage/freestyle_editor_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Freestyle collage editor with drag-drop, resize, crop, and layers",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 1428,
+        "nonEmptyLines": 1314,
+        "importCount": 4,
+        "externalDependencyCount": 9
+      }
+    },
+    {
+      "id": "file:lib/screens/home_screen.dart",
+      "type": "file",
+      "name": "home_screen.dart",
+      "filePath": "lib/screens/home_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Home screen with navigation to collage, slideshow, and photo editor features",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 469,
+        "nonEmptyLines": 422,
+        "importCount": 2,
+        "externalDependencyCount": 5
+      }
+    },
+    {
+      "id": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "type": "file",
+      "name": "photo_editor_screen.dart",
+      "filePath": "lib/screens/photo_editor/photo_editor_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Photo editor screen with filters, comparison, and export",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 455,
+        "nonEmptyLines": 417,
+        "importCount": 9,
+        "externalDependencyCount": 9
+      }
+    },
+    {
+      "id": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "type": "file",
+      "name": "slideshow_creator_screen.dart",
+      "filePath": "lib/screens/slideshow/slideshow_creator_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Slideshow creator with image selection, ordering, and settings",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 481,
+        "nonEmptyLines": 449,
+        "importCount": 6,
+        "externalDependencyCount": 4
+      }
+    },
+    {
+      "id": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "type": "file",
+      "name": "slideshow_editor_screen.dart",
+      "filePath": "lib/screens/slideshow/slideshow_editor_screen.dart",
+      "language": "dart",
+      "module": "screens",
+      "description": "Slideshow editor with timeline, transitions, music, and video export",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 1615,
+        "nonEmptyLines": 1476,
+        "importCount": 9,
+        "externalDependencyCount": 13
+      }
+    },
+    {
+      "id": "file:linux/CMakeLists.txt",
+      "type": "file",
+      "name": "CMakeLists.txt",
+      "filePath": "linux/CMakeLists.txt",
+      "language": "txt",
+      "module": "platform/linux",
+      "description": "Linux CMake build configuration for Flutter",
+      "complexity": "simple",
+      "metrics": {
+        "totalLines": 128,
+        "nonEmptyLines": 104,
+        "importCount": 0,
+        "externalDependencyCount": 0
+      }
+    },
+    {
+      "id": "class:lib/core/services/image_picker_service.dart:ImagePickerService",
+      "type": "class",
+      "name": "ImagePickerService",
+      "filePath": "lib/core/services/image_picker_service.dart",
+      "module": "core/services",
+      "description": "Dart class ImagePickerService",
+      "startLine": 22,
+      "endLine": 113,
+      "methods": [
+        "pickImage",
+        "_createImageItem",
+        "pickMultipleImages",
+        "takePhoto"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 4,
+        "lineCount": 92
+      }
+    },
+    {
+      "id": "class:lib/core/services/music_library.dart:MusicLibrary",
+      "type": "class",
+      "name": "MusicLibrary",
+      "filePath": "lib/core/services/music_library.dart",
+      "module": "core/services",
+      "description": "Dart class MusicLibrary",
+      "startLine": 19,
+      "endLine": 55,
+      "methods": [],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 0,
+        "lineCount": 37
+      }
+    },
+    {
+      "id": "class:lib/core/services/music_service.dart:MusicService",
+      "type": "class",
+      "name": "MusicService",
+      "filePath": "lib/core/services/music_service.dart",
+      "module": "core/services",
+      "description": "Dart class MusicService",
+      "startLine": 25,
+      "endLine": 159,
+      "methods": [
+        "init",
+        "playTrack",
+        "_cancelFade",
+        "pause",
+        "stop",
+        "setVolume",
+        "fadeToVolume",
+        "dispose"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 8,
+        "lineCount": 135
+      }
+    },
+    {
+      "id": "class:lib/core/services/ollama_provider.dart:OllamaProvider",
+      "type": "class",
+      "name": "OllamaProvider",
+      "filePath": "lib/core/services/ollama_provider.dart",
+      "module": "core/services",
+      "description": "Dart class OllamaProvider",
+      "startLine": 22,
+      "endLine": 226,
+      "methods": [
+        "OllamaProvider",
+        "isAvailable",
+        "getLayoutSuggestions",
+        "_parseLayoutResponse",
+        "getColorSchemeRecommendations",
+        "_parseColorSchemeResponse",
+        "generateRecommendation",
+        "_generateCompletion",
+        "_buildLayoutPrompt",
+        "_buildColorSchemePrompt"
+      ],
+      "properties": [],
+      "complexity": "moderate",
+      "metrics": {
+        "methodCount": 10,
+        "lineCount": 205
+      },
+      "implements": [
+        "AIProvider"
+      ]
+    },
+    {
+      "id": "class:lib/core/services/openrouter_provider.dart:OpenRouterProvider",
+      "type": "class",
+      "name": "OpenRouterProvider",
+      "filePath": "lib/core/services/openrouter_provider.dart",
+      "module": "core/services",
+      "description": "Dart class OpenRouterProvider",
+      "startLine": 22,
+      "endLine": 238,
+      "methods": [
+        "OpenRouterProvider",
+        "isAvailable",
+        "getLayoutSuggestions",
+        "_parseLayoutResponse",
+        "getColorSchemeRecommendations",
+        "_parseColorSchemeResponse",
+        "generateRecommendation",
+        "_generateCompletion",
+        "_buildLayoutPrompt",
+        "_buildColorSchemePrompt"
+      ],
+      "properties": [],
+      "complexity": "moderate",
+      "metrics": {
+        "methodCount": 10,
+        "lineCount": 217
+      },
+      "implements": [
+        "AIProvider"
+      ]
+    },
+    {
+      "id": "class:lib/core/services/slideshow_engine.dart:SlideshowEngine",
+      "type": "class",
+      "name": "SlideshowEngine",
+      "filePath": "lib/core/services/slideshow_engine.dart",
+      "module": "core/services",
+      "description": "Dart class SlideshowEngine",
+      "startLine": 20,
+      "endLine": 201,
+      "methods": [
+        "createSlideshow",
+        "updateSlideDuration",
+        "updateTransitionType",
+        "reorderSlides",
+        "removeSlide",
+        "addMusic",
+        "removeMusic",
+        "updateName",
+        "formatDuration",
+        "formatDurationLong"
+      ],
+      "properties": [],
+      "complexity": "moderate",
+      "metrics": {
+        "methodCount": 10,
+        "lineCount": 182
+      }
+    },
+    {
+      "id": "function:lib/core/utils/export_helper_stub.dart:downloadImage",
+      "type": "function",
+      "name": "downloadImage",
+      "filePath": "lib/core/utils/export_helper_stub.dart",
+      "module": "core/utils",
+      "description": "Top-level function downloadImage",
+      "startLine": 17,
+      "endLine": 20,
+      "complexity": "simple",
+      "metrics": {
+        "lineCount": 10
+      }
+    },
+    {
+      "id": "function:lib/core/utils/export_helper_web.dart:downloadImage",
+      "type": "function",
+      "name": "downloadImage",
+      "filePath": "lib/core/utils/export_helper_web.dart",
+      "module": "core/utils",
+      "description": "Top-level function downloadImage",
+      "startLine": 20,
+      "endLine": 30,
+      "complexity": "simple",
+      "metrics": {
+        "lineCount": 10
+      }
+    },
+    {
+      "id": "class:lib/core/widgets/color_picker_dialog.dart:ColorPickerDialog",
+      "type": "class",
+      "name": "ColorPickerDialog",
+      "filePath": "lib/core/widgets/color_picker_dialog.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatelessWidget ColorPickerDialog",
+      "startLine": 17,
+      "endLine": 192,
+      "methods": [
+        "build",
+        "_colorToHex",
+        "_showCustomColorPicker",
+        "showDialog",
+        "_getContrastColor",
+        "show"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 6,
+        "lineCount": 176
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/color_picker_dialog.dart:ColorPicker",
+      "type": "class",
+      "name": "ColorPicker",
+      "filePath": "lib/core/widgets/color_picker_dialog.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatefulWidget ColorPicker",
+      "startLine": 194,
+      "endLine": 206,
+      "methods": [
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 1,
+        "lineCount": 13
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/filter_thumbnail.dart:FilterThumbnail",
+      "type": "class",
+      "name": "FilterThumbnail",
+      "filePath": "lib/core/widgets/filter_thumbnail.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatelessWidget FilterThumbnail",
+      "startLine": 23,
+      "endLine": 95,
+      "methods": [
+        "FilterThumbnail",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 73
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/filtered_image_preview.dart:FilteredImagePreview",
+      "type": "class",
+      "name": "FilteredImagePreview",
+      "filePath": "lib/core/widgets/filtered_image_preview.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatelessWidget FilteredImagePreview",
+      "startLine": 20,
+      "endLine": 68,
+      "methods": [
+        "FilteredImagePreview",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 49
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/image_comparison_slider.dart:ImageComparisonSlider",
+      "type": "class",
+      "name": "ImageComparisonSlider",
+      "filePath": "lib/core/widgets/image_comparison_slider.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatefulWidget ImageComparisonSlider",
+      "startLine": 32,
+      "endLine": 59,
+      "methods": [
+        "ImageComparisonSlider",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 28
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/image_item_widget.dart:ImageItemWidget",
+      "type": "class",
+      "name": "ImageItemWidget",
+      "filePath": "lib/core/widgets/image_item_widget.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatelessWidget ImageItemWidget",
+      "startLine": 25,
+      "endLine": 59,
+      "methods": [
+        "ImageItemWidget",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 35
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/loading_dialog.dart:LoadingDialog",
+      "type": "class",
+      "name": "LoadingDialog",
+      "filePath": "lib/core/widgets/loading_dialog.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatelessWidget LoadingDialog",
+      "startLine": 18,
+      "endLine": 92,
+      "methods": [
+        "LoadingDialog",
+        "build",
+        "show",
+        "showDialog",
+        "hide"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 5,
+        "lineCount": 75
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/core/widgets/web_image_comparison.dart:WebImageComparison",
+      "type": "class",
+      "name": "WebImageComparison",
+      "filePath": "lib/core/widgets/web_image_comparison.dart",
+      "module": "core/widgets",
+      "description": "Flutter StatefulWidget WebImageComparison",
+      "startLine": 22,
+      "endLine": 49,
+      "methods": [
+        "WebImageComparison",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 28
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/main.dart:SZPicApp",
+      "type": "class",
+      "name": "SZPicApp",
+      "filePath": "lib/main.dart",
+      "module": "app",
+      "description": "Flutter StatelessWidget SZPicApp",
+      "startLine": 29,
+      "endLine": 101,
+      "methods": [
+        "SZPicApp",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 73
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "function:lib/main.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "lib/main.dart",
+      "module": "app",
+      "description": "Top-level function main",
+      "startLine": 25,
+      "endLine": 35,
+      "complexity": "simple",
+      "metrics": {
+        "lineCount": 10
+      }
+    },
+    {
+      "id": "class:lib/screens/collage/collage_creator_screen.dart:CollageCreatorScreen",
+      "type": "class",
+      "name": "CollageCreatorScreen",
+      "filePath": "lib/screens/collage/collage_creator_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget CollageCreatorScreen",
+      "startLine": 25,
+      "endLine": 35,
+      "methods": [
+        "CollageCreatorScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 11
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewCard",
+      "type": "class",
+      "name": "_LayoutPreviewCard",
+      "filePath": "lib/screens/collage/collage_creator_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatelessWidget _LayoutPreviewCard",
+      "startLine": 292,
+      "endLine": 391,
+      "methods": [
+        "_LayoutPreviewCard",
+        "_getLayoutName",
+        "_getLayoutIcon",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 4,
+        "lineCount": 100
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewPainter",
+      "type": "class",
+      "name": "_LayoutPreviewPainter",
+      "filePath": "lib/screens/collage/collage_creator_screen.dart",
+      "module": "screens",
+      "description": "Custom painter _LayoutPreviewPainter",
+      "startLine": 393,
+      "endLine": 429,
+      "methods": [
+        "_LayoutPreviewPainter",
+        "paint",
+        "shouldRepaint"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 3,
+        "lineCount": 37
+      },
+      "extends": "CustomPainter"
+    },
+    {
+      "id": "class:lib/screens/collage/collage_editor_screen.dart:CollageEditorScreen",
+      "type": "class",
+      "name": "CollageEditorScreen",
+      "filePath": "lib/screens/collage/collage_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget CollageEditorScreen",
+      "startLine": 38,
+      "endLine": 50,
+      "methods": [
+        "CollageEditorScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 13
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/collage_editor_screen.dart:_CollageCell",
+      "type": "class",
+      "name": "_CollageCell",
+      "filePath": "lib/screens/collage/collage_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatelessWidget _CollageCell",
+      "startLine": 533,
+      "endLine": 576,
+      "methods": [
+        "_CollageCell",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 44
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/collage_editor_screen.dart:_ControlButton",
+      "type": "class",
+      "name": "_ControlButton",
+      "filePath": "lib/screens/collage/collage_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatelessWidget _ControlButton",
+      "startLine": 578,
+      "endLine": 612,
+      "methods": [
+        "_ControlButton",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 35
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/freestyle_editor_screen.dart:FreestyleEditorScreen",
+      "type": "class",
+      "name": "FreestyleEditorScreen",
+      "filePath": "lib/screens/collage/freestyle_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget FreestyleEditorScreen",
+      "startLine": 38,
+      "endLine": 50,
+      "methods": [
+        "FreestyleEditorScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 13
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/freestyle_editor_screen.dart:_FreestyleCell",
+      "type": "class",
+      "name": "_FreestyleCell",
+      "filePath": "lib/screens/collage/freestyle_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatelessWidget _FreestyleCell",
+      "startLine": 964,
+      "endLine": 1166,
+      "methods": [
+        "_FreestyleCell",
+        "_buildCornerHandle",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "moderate",
+      "metrics": {
+        "methodCount": 3,
+        "lineCount": 203
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/freestyle_editor_screen.dart:_ControlButton",
+      "type": "class",
+      "name": "_ControlButton",
+      "filePath": "lib/screens/collage/freestyle_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatelessWidget _ControlButton",
+      "startLine": 1168,
+      "endLine": 1199,
+      "methods": [
+        "_ControlButton",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 32
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropResult",
+      "type": "class",
+      "name": "FreeCropResult",
+      "filePath": "lib/screens/collage/freestyle_editor_screen.dart",
+      "module": "screens",
+      "description": "Dart class FreeCropResult",
+      "startLine": 1201,
+      "endLine": 1211,
+      "methods": [
+        "FreeCropResult"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 1,
+        "lineCount": 11
+      }
+    },
+    {
+      "id": "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropFullScreen",
+      "type": "class",
+      "name": "FreeCropFullScreen",
+      "filePath": "lib/screens/collage/freestyle_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget FreeCropFullScreen",
+      "startLine": 1213,
+      "endLine": 1231,
+      "methods": [
+        "FreeCropFullScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 19
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/home_screen.dart:HomeScreen",
+      "type": "class",
+      "name": "HomeScreen",
+      "filePath": "lib/screens/home_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget HomeScreen",
+      "startLine": 23,
+      "endLine": 28,
+      "methods": [
+        "HomeScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 6
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/home_screen.dart:_MenuCard",
+      "type": "class",
+      "name": "_MenuCard",
+      "filePath": "lib/screens/home_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatelessWidget _MenuCard",
+      "startLine": 387,
+      "endLine": 469,
+      "methods": [
+        "_MenuCard",
+        "build"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 83
+      },
+      "extends": "StatelessWidget"
+    },
+    {
+      "id": "class:lib/screens/photo_editor/photo_editor_screen.dart:PhotoEditorScreen",
+      "type": "class",
+      "name": "PhotoEditorScreen",
+      "filePath": "lib/screens/photo_editor/photo_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget PhotoEditorScreen",
+      "startLine": 42,
+      "endLine": 52,
+      "methods": [
+        "PhotoEditorScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 11
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/slideshow/slideshow_creator_screen.dart:SlideshowCreatorScreen",
+      "type": "class",
+      "name": "SlideshowCreatorScreen",
+      "filePath": "lib/screens/slideshow/slideshow_creator_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget SlideshowCreatorScreen",
+      "startLine": 26,
+      "endLine": 36,
+      "methods": [
+        "SlideshowCreatorScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 11
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "class:lib/screens/slideshow/slideshow_editor_screen.dart:_FrameCaptureResult",
+      "type": "class",
+      "name": "_FrameCaptureResult",
+      "filePath": "lib/screens/slideshow/slideshow_editor_screen.dart",
+      "module": "screens",
+      "description": "Dart class _FrameCaptureResult",
+      "startLine": 87,
+      "endLine": 92,
+      "methods": [
+        "_FrameCaptureResult"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 1,
+        "lineCount": 6
+      }
+    },
+    {
+      "id": "class:lib/screens/slideshow/slideshow_editor_screen.dart:SlideshowEditorScreen",
+      "type": "class",
+      "name": "SlideshowEditorScreen",
+      "filePath": "lib/screens/slideshow/slideshow_editor_screen.dart",
+      "module": "screens",
+      "description": "Flutter StatefulWidget SlideshowEditorScreen",
+      "startLine": 94,
+      "endLine": 104,
+      "methods": [
+        "SlideshowEditorScreen",
+        "createState"
+      ],
+      "properties": [],
+      "complexity": "simple",
+      "metrics": {
+        "methodCount": 2,
+        "lineCount": 11
+      },
+      "extends": "StatefulWidget"
+    },
+    {
+      "id": "function:lib/screens/slideshow/slideshow_editor_screen.dart:_getHardwareEncoder",
+      "type": "function",
+      "name": "_getHardwareEncoder",
+      "filePath": "lib/screens/slideshow/slideshow_editor_screen.dart",
+      "module": "screens",
+      "description": "Top-level function _getHardwareEncoder",
+      "startLine": 42,
+      "endLine": 52,
+      "complexity": "simple",
+      "metrics": {
+        "lineCount": 10
+      }
+    },
+    {
+      "id": "function:lib/screens/slideshow/slideshow_editor_screen.dart:_isHardwareAccelerationLikely",
+      "type": "function",
+      "name": "_isHardwareAccelerationLikely",
+      "filePath": "lib/screens/slideshow/slideshow_editor_screen.dart",
+      "module": "screens",
+      "description": "Top-level function _isHardwareAccelerationLikely",
+      "startLine": 53,
+      "endLine": 63,
+      "complexity": "simple",
+      "metrics": {
+        "lineCount": 10
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.kilocode/rules/memory-bank/architecture.md",
+      "target": "document:GETTING_STARTED.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Architecture doc provides technical foundation referenced by getting started guide",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.kilocode/rules/memory-bank/architecture.md",
+      "target": "document:planning/ARCHITECTURE.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Memory bank architecture doc complements planning architecture doc with implementation details",
+      "weight": 0.7
+    },
+    {
+      "source": "document:.kilocode/rules/memory-bank/architecture.md",
+      "target": "document:plans/photo-editor-redesign.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Architecture doc describes current photo editor screen that the redesign plan proposes to replace",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.kilocode/rules/memory-bank/architecture.md",
+      "target": "document:plans/auto-save-system.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Architecture doc defines the existing service structure that the auto-save plan extends",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:IMPLEMENTATION_STATUS.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "README links to IMPLEMENTATION_STATUS.md for detailed progress tracking",
+      "weight": 0.7
+    },
+    {
+      "source": "document:GETTING_STARTED.md",
+      "target": "document:IMPLEMENTATION_STATUS.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Getting started guide references IMPLEMENTATION_STATUS.md for pending features",
+      "weight": 0.5
+    },
+    {
+      "source": "document:GETTING_STARTED.md",
+      "target": "document:planning/ARCHITECTURE.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Getting started guide links to ARCHITECTURE.md for technical details",
+      "weight": 0.5
+    },
+    {
+      "source": "document:GETTING_STARTED.md",
+      "target": "document:planning/MAC_M4_SETUP_GUIDE.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Getting started guide references MAC_M4_SETUP_GUIDE.md for Mac-specific optimizations",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pubspec.yaml",
+      "target": "config:analysis_options.yaml",
+      "type": "configures",
+      "direction": "forward",
+      "description": "pubspec.yaml defines flutter_lints dev dependency used by analysis_options.yaml",
+      "weight": 0.6
+    },
+    {
+      "source": "document:NOTICE",
+      "target": "config:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "description": "NOTICE file documents licenses for all dependencies declared in pubspec.yaml",
+      "weight": 0.7
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:NOTICE",
+      "type": "related",
+      "direction": "forward",
+      "description": "README references GPL v3 license documented in NOTICE",
+      "weight": 0.4
+    },
+    {
+      "source": "document:PROJECT_UPDATE.md",
+      "target": "document:IMPLEMENTATION_STATUS.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Project update complements the implementation status tracker with feature details",
+      "weight": 0.6
+    },
+    {
+      "source": "document:GETTING_STARTED.md",
+      "target": "config:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Getting started guide references project dependencies in pubspec.yaml",
+      "weight": 0.5
+    },
+    {
+      "source": "config:pubspec.yaml",
+      "target": "config:devtools_options.yaml",
+      "type": "configures",
+      "direction": "forward",
+      "description": "pubspec.yaml provides the Flutter SDK that uses devtools_options.yaml",
+      "weight": 0.3
+    },
+    {
+      "source": "document:planning/ARCHITECTURE.md",
+      "target": "document:planning/IMPLEMENTATION_GUIDE.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Architecture doc defines the target structure that the implementation guide provides step-by-step instructions to build",
+      "weight": 0.8
+    },
+    {
+      "source": "document:planning/IMPLEMENTATION_GUIDE.md",
+      "target": "document:planning/MAC_M4_SETUP_GUIDE.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Implementation guide's prerequisites are expanded by the Mac M4 specific setup guide",
+      "weight": 0.6
+    },
+    {
+      "source": "document:planning/ARCHITECTURE.md",
+      "target": "document:GETTING_STARTED.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Planning architecture doc is the detailed version referenced by the getting started guide",
+      "weight": 0.7
+    },
+    {
+      "source": "document:planning/ARCHITECTURE.md",
+      "target": "document:plans/auto-save-system.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Planning architecture defines the SQLite storage layer that the auto-save system plan builds upon",
+      "weight": 0.5
+    },
+    {
+      "source": "document:planning/ARCHITECTURE.md",
+      "target": "document:plans/film-grain-feature.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Planning architecture defines the photo editor screen that the film grain feature plan targets",
+      "weight": 0.5
+    },
+    {
+      "source": "document:planning/ARCHITECTURE.md",
+      "target": "document:plans/juxtapose-integration-plan.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Planning architecture defines the image comparison service layer that the Juxtapose plan implements",
+      "weight": 0.5
+    },
+    {
+      "source": "document:planning/ARCHITECTURE.md",
+      "target": "document:plans/photo-editor-redesign.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Planning architecture defines the photo editor structure that the redesign plan overhauls",
+      "weight": 0.7
+    },
+    {
+      "source": "document:planning/IMPLEMENTATION_GUIDE.md",
+      "target": "config:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Implementation guide specifies the pubspec.yaml dependency configuration used by the project",
+      "weight": 0.6
+    },
+    {
+      "source": "document:plans/photo-editor-redesign.md",
+      "target": "document:plans/film-grain-feature.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Photo editor redesign plan proposes replacing the film grain feature described in the film grain plan with GPU-accelerated filters",
+      "weight": 0.9
+    },
+    {
+      "source": "document:plans/photo-editor-redesign.md",
+      "target": "document:plans/juxtapose-integration-plan.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Photo editor redesign defines the new PhotoEditorScreen that the Juxtapose comparison feature integrates into",
+      "weight": 0.7
+    },
+    {
+      "source": "document:plans/auto-save-system.md",
+      "target": "document:plans/photo-editor-redesign.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Auto-save plan defines integration points for PhotoEditorScreen that the redesign plan rewrites",
+      "weight": 0.6
+    },
+    {
+      "source": "document:plans/auto-save-system.md",
+      "target": "document:plans/juxtapose-integration-plan.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Auto-save plan defines PhotoEditorScreen integration that Juxtapose comparison also integrates with",
+      "weight": 0.5
+    },
+    {
+      "source": "document:plans/juxtapose-integration-plan.md",
+      "target": "document:plans/film-grain-feature.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Juxtapose comparison plan integrates with the photo editor that the film grain feature originally defined",
+      "weight": 0.5
+    },
+    {
+      "source": "document:plans/film-grain-feature.md",
+      "target": "document:plans/auto-save-system.md",
+      "type": "related",
+      "direction": "forward",
+      "description": "Film grain feature plan defines PhotoEditorScreen that auto-save plan needs to integrate with",
+      "weight": 0.4
+    },
+    {
+      "source": "document:plans/auto-save-system.md",
+      "target": "document:IMPLEMENTATION_STATUS.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Auto-save plan addresses 'Save/load collage projects' and 'SQLite database integration' listed as planned in IMPLEMENTATION_STATUS",
+      "weight": 0.6
+    },
+    {
+      "source": "document:plans/photo-editor-redesign.md",
+      "target": "document:IMPLEMENTATION_STATUS.md",
+      "type": "documents",
+      "direction": "forward",
+      "description": "Redesign plan addresses 'filters and effects' listed as planned in IMPLEMENTATION_STATUS",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lib/core/services/image_picker_service.dart",
+      "target": "class:lib/core/services/image_picker_service.dart:ImagePickerService",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/services/music_library.dart",
+      "target": "class:lib/core/services/music_library.dart:MusicLibrary",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/services/music_service.dart",
+      "target": "class:lib/core/services/music_service.dart:MusicService",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/services/ollama_provider.dart",
+      "target": "class:lib/core/services/ollama_provider.dart:OllamaProvider",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/services/openrouter_provider.dart",
+      "target": "class:lib/core/services/openrouter_provider.dart:OpenRouterProvider",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/services/slideshow_engine.dart",
+      "target": "class:lib/core/services/slideshow_engine.dart:SlideshowEngine",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/utils/export_helper_stub.dart",
+      "target": "function:lib/core/utils/export_helper_stub.dart:downloadImage",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/utils/export_helper_web.dart",
+      "target": "function:lib/core/utils/export_helper_web.dart:downloadImage",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/color_picker_dialog.dart",
+      "target": "class:lib/core/widgets/color_picker_dialog.dart:ColorPickerDialog",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/color_picker_dialog.dart",
+      "target": "class:lib/core/widgets/color_picker_dialog.dart:ColorPicker",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/filter_thumbnail.dart",
+      "target": "class:lib/core/widgets/filter_thumbnail.dart:FilterThumbnail",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/filtered_image_preview.dart",
+      "target": "class:lib/core/widgets/filtered_image_preview.dart:FilteredImagePreview",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/image_comparison_slider.dart",
+      "target": "class:lib/core/widgets/image_comparison_slider.dart:ImageComparisonSlider",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/image_item_widget.dart",
+      "target": "class:lib/core/widgets/image_item_widget.dart:ImageItemWidget",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/loading_dialog.dart",
+      "target": "class:lib/core/widgets/loading_dialog.dart:LoadingDialog",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/core/widgets/web_image_comparison.dart",
+      "target": "class:lib/core/widgets/web_image_comparison.dart:WebImageComparison",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/main.dart",
+      "target": "class:lib/main.dart:SZPicApp",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/main.dart",
+      "target": "function:lib/main.dart:main",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_creator_screen.dart",
+      "target": "class:lib/screens/collage/collage_creator_screen.dart:CollageCreatorScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_creator_screen.dart",
+      "target": "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewCard",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_creator_screen.dart",
+      "target": "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewPainter",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "class:lib/screens/collage/collage_editor_screen.dart:CollageEditorScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "class:lib/screens/collage/collage_editor_screen.dart:_CollageCell",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "class:lib/screens/collage/collage_editor_screen.dart:_ControlButton",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "class:lib/screens/collage/freestyle_editor_screen.dart:FreestyleEditorScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "class:lib/screens/collage/freestyle_editor_screen.dart:_FreestyleCell",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "class:lib/screens/collage/freestyle_editor_screen.dart:_ControlButton",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropResult",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropFullScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "class:lib/screens/home_screen.dart:HomeScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "class:lib/screens/home_screen.dart:_MenuCard",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "class:lib/screens/photo_editor/photo_editor_screen.dart:PhotoEditorScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "class:lib/screens/slideshow/slideshow_creator_screen.dart:SlideshowCreatorScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "class:lib/screens/slideshow/slideshow_editor_screen.dart:_FrameCaptureResult",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "class:lib/screens/slideshow/slideshow_editor_screen.dart:SlideshowEditorScreen",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "function:lib/screens/slideshow/slideshow_editor_screen.dart:_getHardwareEncoder",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "function:lib/screens/slideshow/slideshow_editor_screen.dart:_isHardwareAccelerationLikely",
+      "type": "contains",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "file:lib/core/widgets/color_picker_dialog.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "file:lib/core/widgets/color_picker_dialog.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "file:lib/core/services/image_picker_service.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/filtered_image_preview.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/filter_thumbnail.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/image_comparison_slider.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/web_image_comparison.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/services/image_picker_service.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/services/slideshow_engine.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/widgets/image_item_widget.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/services/music_library.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/services/music_service.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/services/slideshow_engine.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/widgets/image_item_widget.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "imports",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/collage_editor_screen.dart",
+      "target": "file:lib/core/widgets/color_picker_dialog.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/collage/freestyle_editor_screen.dart",
+      "target": "file:lib/core/widgets/color_picker_dialog.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "file:lib/core/services/image_picker_service.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/home_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/filtered_image_preview.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/filter_thumbnail.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/image_comparison_slider.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/photo_editor/photo_editor_screen.dart",
+      "target": "file:lib/core/widgets/web_image_comparison.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/services/image_picker_service.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/services/slideshow_engine.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/widgets/image_item_widget.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/services/music_library.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/services/music_service.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/services/slideshow_engine.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/utils/export_helper.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/widgets/image_item_widget.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    },
+    {
+      "source": "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+      "target": "file:lib/core/widgets/loading_dialog.dart",
+      "type": "depends_on",
+      "direction": "forward"
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:docs",
+      "name": "Documentation",
+      "description": "Project docs, planning, architecture guides, implementation status",
+      "nodeIds": [
+        "document:.kilocode/rules/memory-bank/architecture.md",
+        "document:GETTING_STARTED.md",
+        "document:PROJECT_UPDATE.md",
+        "document:IMPLEMENTATION_STATUS.md",
+        "document:NOTICE",
+        "document:README.md",
+        "document:planning/ARCHITECTURE.md",
+        "document:planning/IMPLEMENTATION_GUIDE.md",
+        "document:planning/MAC_M4_SETUP_GUIDE.md",
+        "document:plans/auto-save-system.md",
+        "document:plans/film-grain-feature.md",
+        "document:plans/juxtapose-integration-plan.md",
+        "document:plans/photo-editor-redesign.md"
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration",
+      "description": "Project configuration: pubspec.yaml, analysis options, devtools",
+      "nodeIds": [
+        "config:pubspec.yaml",
+        "config:analysis_options.yaml",
+        "config:devtools_options.yaml"
+      ]
+    },
+    {
+      "id": "layer:services",
+      "name": "Services",
+      "description": "Business logic services: AI providers, image processing, slideshow engine, music, filters",
+      "nodeIds": [
+        "file:lib/core/services/image_picker_service.dart",
+        "file:lib/core/services/music_library.dart",
+        "file:lib/core/services/music_service.dart",
+        "file:lib/core/services/ollama_provider.dart",
+        "file:lib/core/services/openrouter_provider.dart",
+        "file:lib/core/services/slideshow_engine.dart",
+        "class:lib/core/services/image_picker_service.dart:ImagePickerService",
+        "class:lib/core/services/music_library.dart:MusicLibrary",
+        "class:lib/core/services/music_service.dart:MusicService",
+        "class:lib/core/services/ollama_provider.dart:OllamaProvider",
+        "class:lib/core/services/openrouter_provider.dart:OpenRouterProvider",
+        "class:lib/core/services/slideshow_engine.dart:SlideshowEngine"
+      ]
+    },
+    {
+      "id": "layer:utils",
+      "name": "Utilities",
+      "description": "Helper functions for image processing, collage layout, export, permissions",
+      "nodeIds": [
+        "file:lib/core/utils/export_helper_stub.dart",
+        "file:lib/core/utils/export_helper_web.dart",
+        "file:lib/core/utils/export_helper.dart",
+        "function:lib/core/utils/export_helper_stub.dart:downloadImage",
+        "function:lib/core/utils/export_helper_web.dart:downloadImage"
+      ]
+    },
+    {
+      "id": "layer:widgets",
+      "name": "Reusable Widgets",
+      "description": "Shared UI components: filter selectors, music selectors, image items, comparison sliders",
+      "nodeIds": [
+        "file:lib/core/widgets/color_picker_dialog.dart",
+        "file:lib/core/widgets/filter_thumbnail.dart",
+        "file:lib/core/widgets/filtered_image_preview.dart",
+        "file:lib/core/widgets/image_comparison_slider.dart",
+        "file:lib/core/widgets/image_item_widget.dart",
+        "file:lib/core/widgets/loading_dialog.dart",
+        "file:lib/core/widgets/web_image_comparison.dart",
+        "class:lib/core/widgets/color_picker_dialog.dart:ColorPickerDialog",
+        "class:lib/core/widgets/color_picker_dialog.dart:ColorPicker",
+        "class:lib/core/widgets/filter_thumbnail.dart:FilterThumbnail",
+        "class:lib/core/widgets/filtered_image_preview.dart:FilteredImagePreview",
+        "class:lib/core/widgets/image_comparison_slider.dart:ImageComparisonSlider",
+        "class:lib/core/widgets/image_item_widget.dart:ImageItemWidget",
+        "class:lib/core/widgets/loading_dialog.dart:LoadingDialog",
+        "class:lib/core/widgets/web_image_comparison.dart:WebImageComparison"
+      ]
+    },
+    {
+      "id": "layer:entry",
+      "name": "App Entry Point",
+      "description": "Main app bootstrap and MaterialApp configuration",
+      "nodeIds": [
+        "file:lib/main.dart",
+        "class:lib/main.dart:SZPicApp",
+        "function:lib/main.dart:main"
+      ]
+    },
+    {
+      "id": "layer:screens",
+      "name": "Screens",
+      "description": "App screens: home, photo editor, collage creator/editor, slideshow creator/editor, freestyle editor",
+      "nodeIds": [
+        "file:lib/screens/collage/collage_creator_screen.dart",
+        "file:lib/screens/collage/collage_editor_screen.dart",
+        "file:lib/screens/collage/freestyle_editor_screen.dart",
+        "file:lib/screens/home_screen.dart",
+        "file:lib/screens/photo_editor/photo_editor_screen.dart",
+        "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+        "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+        "class:lib/screens/collage/collage_creator_screen.dart:CollageCreatorScreen",
+        "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewCard",
+        "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewPainter",
+        "class:lib/screens/collage/collage_editor_screen.dart:CollageEditorScreen",
+        "class:lib/screens/collage/collage_editor_screen.dart:_CollageCell",
+        "class:lib/screens/collage/collage_editor_screen.dart:_ControlButton",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreestyleEditorScreen",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:_FreestyleCell",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:_ControlButton",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropResult",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropFullScreen",
+        "class:lib/screens/home_screen.dart:HomeScreen",
+        "class:lib/screens/home_screen.dart:_MenuCard",
+        "class:lib/screens/photo_editor/photo_editor_screen.dart:PhotoEditorScreen",
+        "class:lib/screens/slideshow/slideshow_creator_screen.dart:SlideshowCreatorScreen",
+        "class:lib/screens/slideshow/slideshow_editor_screen.dart:_FrameCaptureResult",
+        "class:lib/screens/slideshow/slideshow_editor_screen.dart:SlideshowEditorScreen",
+        "function:lib/screens/slideshow/slideshow_editor_screen.dart:_getHardwareEncoder",
+        "function:lib/screens/slideshow/slideshow_editor_screen.dart:_isHardwareAccelerationLikely"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with the README to understand SZ Pic's purpose: an AI-powered collage and slideshow creator built with Flutter.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "App Entry Point",
+      "description": "The main.dart bootstraps the Flutter app with MaterialApp and Provider setup.",
+      "nodeIds": [
+        "file:lib/main.dart",
+        "class:lib/main.dart:SZPicApp",
+        "function:lib/main.dart:main"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Home Screen",
+      "description": "The home screen is the navigation hub \u2014 access photo editor, collage creator, and slideshow creator from here.",
+      "nodeIds": [
+        "file:lib/screens/home_screen.dart",
+        "class:lib/screens/home_screen.dart:HomeScreen",
+        "class:lib/screens/home_screen.dart:_MenuCard"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Photo Editor",
+      "description": "GPU-accelerated photo editor with 8 filter presets, comparison slider, and instant switching.",
+      "nodeIds": [
+        "file:lib/screens/photo_editor/photo_editor_screen.dart",
+        "class:lib/screens/photo_editor/photo_editor_screen.dart:PhotoEditorScreen"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Collage Creator",
+      "description": "4 layout algorithms (grid, masonry, template, freestyle) with drag-drop, crop, and AI-suggested arrangements.",
+      "nodeIds": [
+        "file:lib/screens/collage/collage_creator_screen.dart",
+        "file:lib/screens/collage/collage_editor_screen.dart",
+        "file:lib/screens/collage/freestyle_editor_screen.dart",
+        "class:lib/screens/collage/collage_creator_screen.dart:CollageCreatorScreen",
+        "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewCard",
+        "class:lib/screens/collage/collage_creator_screen.dart:_LayoutPreviewPainter",
+        "class:lib/screens/collage/collage_editor_screen.dart:CollageEditorScreen",
+        "class:lib/screens/collage/collage_editor_screen.dart:_CollageCell",
+        "class:lib/screens/collage/collage_editor_screen.dart:_ControlButton",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreestyleEditorScreen",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:_FreestyleCell",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:_ControlButton",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropResult",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropFullScreen"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Slideshow Creator",
+      "description": "Timeline-based editor with transitions, background music (3 royalty-free tracks), and MP4 video export.",
+      "nodeIds": [
+        "file:lib/core/services/slideshow_engine.dart",
+        "file:lib/screens/slideshow/slideshow_creator_screen.dart",
+        "file:lib/screens/slideshow/slideshow_editor_screen.dart",
+        "class:lib/core/services/slideshow_engine.dart:SlideshowEngine",
+        "class:lib/screens/slideshow/slideshow_creator_screen.dart:SlideshowCreatorScreen",
+        "class:lib/screens/slideshow/slideshow_editor_screen.dart:_FrameCaptureResult",
+        "class:lib/screens/slideshow/slideshow_editor_screen.dart:SlideshowEditorScreen",
+        "function:lib/screens/slideshow/slideshow_editor_screen.dart:_getHardwareEncoder",
+        "function:lib/screens/slideshow/slideshow_editor_screen.dart:_isHardwareAccelerationLikely"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Services Layer",
+      "description": "Business logic: AI providers (Ollama/OpenRouter), image processing, music, slideshow engine, filters.",
+      "nodeIds": [
+        "file:lib/core/services/image_picker_service.dart",
+        "file:lib/core/services/music_library.dart",
+        "file:lib/core/services/music_service.dart",
+        "file:lib/core/services/ollama_provider.dart",
+        "file:lib/core/services/openrouter_provider.dart",
+        "file:lib/core/services/slideshow_engine.dart",
+        "class:lib/core/services/image_picker_service.dart:ImagePickerService",
+        "class:lib/core/services/music_library.dart:MusicLibrary",
+        "class:lib/core/services/music_service.dart:MusicService",
+        "class:lib/core/services/ollama_provider.dart:OllamaProvider",
+        "class:lib/core/services/openrouter_provider.dart:OpenRouterProvider",
+        "class:lib/core/services/slideshow_engine.dart:SlideshowEngine"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Freestyle Editor",
+      "description": "Interactive collage editor with drag, resize, rotate, and layer management for precise image positioning.",
+      "nodeIds": [
+        "file:lib/screens/collage/freestyle_editor_screen.dart",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreestyleEditorScreen",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:_FreestyleCell",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:_ControlButton",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropResult",
+        "class:lib/screens/collage/freestyle_editor_screen.dart:FreeCropFullScreen"
+      ]
+    }
+  ]
+}
